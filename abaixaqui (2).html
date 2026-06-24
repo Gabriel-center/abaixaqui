@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Abaixaqui.com - O melhor site de downloads!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: "MS Sans Serif", Tahoma, Geneva, sans-serif;
+    background: #008080;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  /* ===== SITE FALSO ABAIXAQUI ===== */
+  #site {
+    height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-header {
+    background: linear-gradient(180deg, #1e5799 0%, #2989d8 50%, #207cca 51%, #7db9e8 100%);
+    color: #fff;
+    padding: 12px 14px;
+    border-bottom: 3px solid #144a78;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    letter-spacing: -1px;
+  }
+  .logo span { color: #ffe600; }
+  .slogan { font-size: 11px; opacity: 0.9; margin-top: 2px; }
+  .navbar {
+    background: #f0a500;
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 2px solid #c47f00;
+  }
+  .navbar a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    border-right: 1px solid #c47f00;
+  }
+  .content { padding: 14px; }
+  .breadcrumb { font-size: 11px; color: #666; margin-bottom: 12px; }
+  .breadcrumb a { color: #2989d8; }
+
+  .download-card {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .dl-title {
+    background: #f5f5f5;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .file-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(180deg,#fff, #ddd);
+    border: 1px solid #999;
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .dl-body { padding: 12px; }
+  .dl-meta { font-size: 11px; color: #888; margin-bottom: 10px; line-height: 1.7; }
+  .dl-meta b { color: #444; }
+  .stars { color: #f0a500; }
+  .btn-download {
+    display: block;
+    width: 100%;
+    background: linear-gradient(180deg, #7cc04a 0%, #4e9a1f 100%);
+    color: #fff;
+    border: 1px solid #3d7a16;
+    border-radius: 5px;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+    box-shadow: 0 2px 0 #3d7a16;
+  }
+  .btn-download:active { transform: translateY(2px); box-shadow: 0 0 0 #3d7a16; }
+  .btn-download small { display:block; font-size: 11px; font-weight: normal; opacity: 0.9; }
+
+  .ad {
+    background: repeating-linear-gradient(45deg,#ffe600,#ffe600 10px,#fff 10px,#fff 20px);
+    border: 2px dashed #f0a500;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #c47f00;
+    font-weight: bold;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+  .related-title { font-size: 13px; font-weight: bold; color:#444; margin: 16px 0 8px; }
+  .related-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px; border:1px solid #eee; border-radius: 4px; margin-bottom: 6px;
+    font-size: 12px; color: #333;
+  }
+  .footer {
+    background: #333; color: #aaa; padding: 16px 14px; font-size: 10px;
+    text-align: center; line-height: 1.6;
+  }
+
+  /* ===== POPUPS WINDOWS 97 ===== */
+  .win {
+    position: fixed;
+    background: #c0c0c0;
+    border: 2px solid #fff;
+    border-right-color: #000;
+    border-bottom-color: #000;
+    box-shadow: 1px 1px 0 #808080, inset -1px -1px 0 #808080;
+    z-index: 1000;
+    min-width: 200px;
+    max-width: 92vw;
+    font-size: 12px;
+  }
+  .win-inner { border: 1px solid #dfdfdf; border-right-color:#808080; border-bottom-color:#808080; }
+  .win-title {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    padding: 3px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: move;
+  }
+  .win-title.danger { background: linear-gradient(90deg, #800000, #d01010); }
+  .win-title-text { display:flex; align-items:center; gap:5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; padding-left:2px;}
+  .win-btns { display: flex; gap: 2px; flex-shrink:0; }
+  .win-btn {
+    width: 18px; height: 16px;
+    background: #c0c0c0;
+    border: 1px solid #fff;
+    border-right-color: #000;
+    border-bottom-color: #000;
+    color: #000;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 12px;
+    text-align: center;
+    cursor: pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .win-btn:active { border: 1px solid #000; border-right-color:#fff; border-bottom-color:#fff; }
+  .win-body { padding: 14px 12px; }
+  .win-row { display: flex; gap: 10px; align-items: flex-start; }
+  .win-icon { font-size: 32px; flex-shrink: 0; }
+  .win-text { font-size: 12px; line-height: 1.4; color:#000; }
+  .win-text b { display:block; margin-bottom: 4px; }
+  .win-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+  .w-btn {
+    background: #c0c0c0;
+    border: 1px solid #fff;
+    border-right-color: #000;
+    border-bottom-color: #000;
+    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+    padding: 5px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    min-width: 70px;
+  }
+  .w-btn:active { box-shadow: inset -1px -1px 0 #dfdfdf, inset 1px 1px 0 #808080; }
+
+  /* barra de progresso win97 */
+  .progress {
+    border: 1px solid #808080;
+    border-right-color:#fff; border-bottom-color:#fff;
+    background:#fff; height: 18px; margin-top:10px; padding:2px; overflow:hidden;
+  }
+  .progress-bar { height: 100%; background: #000080; width: 0%; display:flex; }
+  .progress-blocks { display:flex; gap:2px; height:100%; }
+  .pblock { width: 10px; background:#000080; height:100%; }
+
+  .glitch-img {
+    width: 100%;
+    height: 60px;
+    background: repeating-linear-gradient(0deg, #f0f 0px, #0ff 2px, #ff0 4px, #000 6px);
+    margin-top: 6px;
+    mix-blend-mode: difference;
+  }
+
+  /* tela bugando */
+  #screen-fx {
+    position: fixed; inset: 0; z-index: 5000; pointer-events: none; display: none;
+  }
+  #flash {
+    position: fixed; inset: 0; z-index: 4999; pointer-events: none;
+    background: #fff; opacity: 0; mix-blend-mode: difference;
+  }
+  .scanlines {
+    position: fixed; inset:0; z-index: 6000; pointer-events:none; display:none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 3px);
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translate(0,0); }
+    20% { transform: translate(-4px, 3px); }
+    40% { transform: translate(4px, -3px); }
+    60% { transform: translate(-3px, -4px); }
+    80% { transform: translate(3px, 4px); }
+  }
+  .shaking { animation: shake 0.15s infinite; }
+
+  @keyframes glitchhue {
+    0% { filter: none; }
+    25% { filter: hue-rotate(90deg) saturate(3) invert(0.1); }
+    50% { filter: hue-rotate(180deg) contrast(2); }
+    75% { filter: hue-rotate(270deg) saturate(5); }
+    100% { filter: none; }
+  }
+  .glitching { animation: glitchhue 0.2s infinite; }
+
+  /* janela de "matrix" texto */
+  .matrix-body {
+    background: #000; color: #0f0; font-family: monospace; font-size: 10px;
+    padding: 8px; height: 120px; overflow: hidden; line-height: 1.2;
+    white-space: pre; word-break: break-all;
+  }
+  .bsod {
+    position: fixed; inset: 0; background: #0000aa; color:#fff;
+    font-family: monospace; padding: 30px 20px; z-index: 4000; display:none;
+    font-size: 13px; line-height: 1.6;
+  }
+  .bsod h1 { background:#aaa; color:#0000aa; display:inline-block; padding: 0 8px; font-size: 14px; }
+  .blink { animation: blink 1s step-start infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  #unlock-hint {
+    position: fixed; bottom: 6px; left: 0; right:0; text-align:center;
+    color: rgba(255,255,255,0.5); font-size: 10px; z-index: 7000; pointer-events:none;
+  }
+</style>
+</head>
+<body>
+
+<!-- SITE FALSO -->
+<div id="site">
+  <div class="site-header">
+    <div class="logo">Abaixa<span>qui</span>.com</div>
+    <div class="slogan">⬇️ O melhor lugar pra baixar de tudo! (desde 2003)</div>
+  </div>
+  <div class="navbar">
+    <a href="#">🏠 Início</a>
+    <a href="#">🎮 Jogos</a>
+    <a href="#">💿 Programas</a>
+    <a href="#">🎵 MP3</a>
+    <a href="#">🎬 Filmes</a>
+    <a href="#">📱 Celular</a>
+    <a href="#">🔞 +18</a>
+  </div>
+  <div class="content">
+    <div class="breadcrumb"><a href="#">Início</a> &gt; <a href="#">+18</a> &gt; Arquivos</div>
+
+    <div class="ad">📢 GANHE UM IPHONE 4 GRÁTIS! CLIQUE AQUI 📢</div>
+
+    <div class="download-card">
+      <div class="dl-title">
+        <div class="file-icon">📦</div>
+        nudes_do_bolsonaro.rar
+      </div>
+      <div class="dl-body">
+        <div class="dl-meta">
+          <b>Tamanho:</b> 4,2 MB &nbsp;•&nbsp; <b>Downloads:</b> 1.847.293<br>
+          <b>Avaliação:</b> <span class="stars">★★★★★</span> (9,8/10)<br>
+          <b>Enviado por:</b> usuario_anonimo99 &nbsp;•&nbsp; <b>100% seguro ✅</b><br>
+          <b>Vírus:</b> Nenhum detectado (confia)
+        </div>
+        <button class="btn-download" onclick="iniciarVirus()">
+          ⬇️ BAIXAR AGORA
+          <small>Download direto • Sem cadastro</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="ad">🎰 VOCÊ É O VISITANTE 1.000.000! CLIQUE PARA RESGATAR 🎰</div>
+
+    <div class="related-title">📂 Arquivos relacionados:</div>
+    <div class="related-item">📦 fotos_vazadas_famosos_REAL.zip <span style="margin-left:auto;color:#2989d8">baixar</span></div>
+    <div class="related-item">💿 photoshop_cs6_crackeado.rar <span style="margin-left:auto;color:#2989d8">baixar</span></div>
+    <div class="related-item">🎮 gta_san_andreas_completo.exe <span style="margin-left:auto;color:#2989d8">baixar</span></div>
+    <div class="related-item">🔑 ativador_windows_definitivo.exe <span style="margin-left:auto;color:#2989d8">baixar</span></div>
+
+    <div class="related-title">💬 Comentários (3.402):</div>
+    <div class="related-item">👤 <b>jhonatan_2008:</b>&nbsp; funcionou meu antivirus ficou doido kkk</div>
+    <div class="related-item">👤 <b>maria.silva:</b>&nbsp; meu pc ta estranho depois disso alguem ajuda</div>
+    <div class="related-item">👤 <b>cleiton_gamer:</b>&nbsp; baixei e agr meu mouse anda sozinho normal?</div>
+  </div>
+  <div class="footer">
+    Abaixaqui.com © 2003-2025 • Todos os arquivos são 100% seguros e verificados*<br>
+    *não nos responsabilizamos por absolutamente nada<br>
+    Termos de Uso • Privacidade • Anuncie aqui • Trabalhe conosco
+  </div>
+</div>
+
+<!-- camadas de efeito -->
+<div id="flash"></div>
+<div class="scanlines" id="scanlines"></div>
+<div id="screen-fx"></div>
+
+<!-- BSOD -->
+<div class="bsod" id="bsod">
+  <h1>WINDOWS</h1><br><br>
+  Um problema foi detectado e o Windows foi desligado para evitar danos ao seu computador.<br><br>
+  O problema parece ter sido causado pelo arquivo: <b>nudes_do_bolsonaro.rar</b><br><br>
+  VIRUS_NAO_PAGO_TROJAN_WIN32<br><br>
+  Se esta é a primeira vez que você vê esta tela, você não devia ter clicado em baixar.<br><br>
+  Informações técnicas:<br>
+  *** STOP: 0x000000RATO (0xC0FFEE, 0xDEADBEEF, 0x1337, 0x404)<br><br>
+  Recolhendo seus dados... <span class="blink">█</span><br><br>
+  <span style="font-size:11px;opacity:0.7">(toque na tela pra continuar... ou não)</span>
+</div>
+
+<div id="unlock-hint"></div>
+
+<script>
+const Z = { idx: 2000 };
+const fx = document.getElementById('screen-fx');
+const flash = document.getElementById('flash');
+const scanlines = document.getElementById('scanlines');
+const site = document.getElementById('site');
+let popupCount = 0;
+let chaos = false;
+let intervals = [];
+
+const W = () => window.innerWidth;
+const H = () => window.innerHeight;
+
+// ---------- Tela cheia a cada clique ----------
+function goFullscreen(){
+  const el = document.documentElement;
+  if(document.fullscreenElement || document.webkitFullscreenElement) return;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+  if(req){
+    try { req.call(el); } catch(e) {}
+  }
+}
+// dispara em qualquer toque/clique na tela
+document.addEventListener('click', goFullscreen, true);
+
+// ---------- Criação de popups arrastáveis estilo Win97 ----------
+function makeWindow(opts){
+  const win = document.createElement('div');
+  win.className = 'win';
+  const w = opts.width || 230;
+  win.style.width = w + 'px';
+  let left = opts.left !== undefined ? opts.left : Math.random()*(W()-w);
+  let top  = opts.top  !== undefined ? opts.top  : Math.random()*(H()-180);
+  left = Math.max(2, Math.min(left, W()-w-2));
+  top  = Math.max(2, Math.min(top, H()-100));
+  win.style.left = left + 'px';
+  win.style.top = top + 'px';
+  win.style.zIndex = ++Z.idx;
+
+  win.innerHTML = `
+    <div class="win-inner">
+      <div class="win-title ${opts.danger?'danger':''}">
+        <span class="win-title-text">${opts.icon||'⚠️'} ${opts.title||'Aviso'}</span>
+        <span class="win-btns">
+          <span class="win-btn min">_</span>
+          <span class="win-btn max">□</span>
+          <span class="win-btn close">×</span>
+        </span>
+      </div>
+      <div class="win-body">${opts.body||''}</div>
+    </div>`;
+
+  document.body.appendChild(win);
+  popupCount++;
+
+  // trazer pra frente ao tocar
+  win.addEventListener('pointerdown', ()=>{ win.style.zIndex = ++Z.idx; }, true);
+
+  // fechar
+  win.querySelector('.close').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    closeWindow(win);
+  });
+  // minimizar / maximizar só fazem barulho visual
+  win.querySelector('.min').addEventListener('click',(e)=>{ e.stopPropagation(); win.style.transform='scale(0.1)'; setTimeout(()=>win.style.transform='',150); });
+  win.querySelector('.max').addEventListener('click',(e)=>{ e.stopPropagation(); spawnRandomVirus(); });
+
+  // arrastar
+  enableDrag(win, win.querySelector('.win-title'));
+  return win;
+}
+
+function closeWindow(win){
+  if(!document.body.contains(win)) return;
+  win.remove();
+  popupCount--;
+  if(popupCount <= 0){ stopChaos(); }
+}
+
+function enableDrag(win, handle){
+  let sx, sy, ox, oy, dragging=false;
+  handle.addEventListener('pointerdown', (e)=>{
+    if(e.target.classList.contains('win-btn')) return;
+    dragging = true;
+    win.setPointerCapture && win.setPointerCapture(e.pointerId);
+    sx = e.clientX; sy = e.clientY;
+    ox = parseInt(win.style.left); oy = parseInt(win.style.top);
+    win.style.zIndex = ++Z.idx;
+  });
+  handle.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    e.preventDefault();
+    let nl = ox + (e.clientX - sx);
+    let nt = oy + (e.clientY - sy);
+    nl = Math.max(-50, Math.min(nl, W()-30));
+    nt = Math.max(0, Math.min(nt, H()-30));
+    win.style.left = nl + 'px';
+    win.style.top = nt + 'px';
+  });
+  const stop = ()=> dragging=false;
+  handle.addEventListener('pointerup', stop);
+  handle.addEventListener('pointercancel', stop);
+}
+
+// ---------- conteúdo dos vírus ----------
+const virusList = [
+  {icon:'🐀', title:'travazap_do_rato.exe', danger:true, body:`
+    <div class="win-row"><div class="win-icon">🐀</div><div class="win-text"><b>TRAVAZAP DO RATO ATIVADO</b>Seu WhatsApp foi travado com sucesso. Mande pra 50 grupos pra destravar.</div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus();this.closest('.win').remove();popupCount--">OK</button><button class="w-btn" onclick="spawnRandomVirus()">Destravar</button></div>`},
+  {icon:'💀', title:'wannacry.exe', danger:true, body:`
+    <div class="win-row"><div class="win-icon">💀</div><div class="win-text"><b>Ooops, seus arquivos foram criptografados!</b>Pague 0,5 Bitcoin pra recuperar suas fotos (ou não, sei lá).</div></div>
+    <div class="progress"><div class="progress-bar" style="width:66%"></div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus()">Pagar</button></div>`},
+  {icon:'🦠', title:'virusdoxandao.exe', danger:true, body:`
+    <div class="win-row"><div class="win-icon">🦠</div><div class="win-text"><b>VÍRUS DO XANDÃO</b>Detectando suas opiniões... 🚓 Indiciando em 3, 2, 1...</div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus();this.closest('.win').remove();popupCount--">Recorrer</button></div>`},
+  {icon:'🧨', title:'virus_do_Lula.bat', danger:true, body:`
+    <div class="win-row"><div class="win-icon">🧨</div><div class="win-text"><b>virus_do_Lula.bat executando</b>Distribuindo seus arquivos igualmente entre todos os contatos...</div></div>
+    <div class="progress"><div class="progress-bar" style="width:40%"></div></div>`},
+  {icon:'🔥', title:'C:\\\\Windows\\\\System32 deletando', danger:true, body:`
+    <div class="win-row"><div class="win-icon">🔥</div><div class="win-text"><b>Excluindo System32...</b>Não feche esta janela (mentira, pode fechar).</div></div>
+    <div class="progress"><div class="progress-bar" style="width:88%"></div></div>`},
+  {icon:'😈', title:'hacker_invadindo', danger:true, body:`
+    <div class="matrix-body" id="mtx"></div>`},
+  {icon:'🖱️', title:'controle_remoto.exe', danger:true, body:`
+    <div class="win-row"><div class="win-icon">🖱️</div><div class="win-text"><b>Acesso remoto concedido</b>Um hacker russo agora controla seu mouse. Diga oi.</div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus();this.closest('.win').remove();popupCount--">Oi</button></div>`},
+  {icon:'📸', title:'webcam_ligada.exe', danger:true, body:`
+    <div class="win-row"><div class="win-icon">📸</div><div class="win-text"><b>Sua webcam foi ativada</b>Capturando momento constrangedor... 99%</div></div>
+    <div class="glitch-img"></div>`},
+  {icon:'💿', title:'instalando_3_virus', danger:false, body:`
+    <div class="win-text"><b>Instalando atualizações importantes...</b></div>
+    <div class="progress"><div class="progress-bar" id="pb-anim" style="width:5%"></div></div>
+    <div class="win-text" style="margin-top:6px;font-size:11px">Copiando: trojan_horse_v3.dll</div>`},
+  {icon:'⚠️', title:'ALERTA DE SEGURANÇA', danger:true, body:`
+    <div class="win-row"><div class="win-icon">⚠️</div><div class="win-text"><b>VOCÊ TEM 3 VÍRUS!!!</b>Seu PC está em risco crítico. Baixe nosso antivírus (que também é vírus).</div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus()">Limpar</button><button class="w-btn" onclick="spawnRandomVirus();this.closest('.win').remove();popupCount--">Ignorar</button></div>`},
+  {icon:'🎰', title:'PARABÉNS!!!', danger:false, body:`
+    <div class="win-row"><div class="win-icon">🎉</div><div class="win-text"><b>VOCÊ GANHOU R$ 1.000.000!</b>Clique em qualquer lugar pra receber (não vai receber nada).</div></div>
+    <div class="win-actions"><button class="w-btn" onclick="spawnRandomVirus()">RESGATAR</button></div>`}
+];
+
+function spawnRandomVirus(){
+  const v = virusList[Math.floor(Math.random()*virusList.length)];
+  const win = makeWindow(v);
+  // animações internas
+  const pb = win.querySelector('#pb-anim');
+  if(pb){ let p=5; const it=setInterval(()=>{ p+=Math.random()*8; if(p>=100){p=5;} pb.style.width=p+'%'; },200); intervals.push(it); }
+  const mtx = win.querySelector('#mtx');
+  if(mtx){ const it=setInterval(()=>{ mtx.textContent = genMatrix(); }, 90); intervals.push(it); }
+  return win;
+}
+
+function genMatrix(){
+  let s='';
+  for(let i=0;i<8;i++){
+    let line='';
+    for(let j=0;j<26;j++){ line += Math.random()>0.5 ? (Math.random()>0.5?'1':'0') : String.fromCharCode(33+Math.floor(Math.random()*90)); }
+    s += line + '\n';
+  }
+  return s;
+}
+
+// ---------- Início (botão baixar) ----------
+function iniciarVirus(){
+  // primeiro um "download" inocente
+  const dl = makeWindow({
+    icon:'⬇️', title:'Baixando nudes_do_bolsonaro.rar', danger:false, width:250,
+    left:(W()-250)/2, top: H()*0.3,
+    body:`<div class="win-text">Conectando ao servidor...</div>
+          <div class="progress"><div class="progress-bar" id="dl-bar" style="width:0%"></div></div>
+          <div class="win-text" id="dl-txt" style="margin-top:6px;font-size:11px">0% • 0 KB de 4,2 MB</div>`
+  });
+  let p = 0;
+  const bar = dl.querySelector('#dl-bar');
+  const txt = dl.querySelector('#dl-txt');
+  const it = setInterval(()=>{
+    p += Math.random()*14;
+    if(p >= 100){
+      p = 100; clearInterval(it);
+      bar.style.width = '100%';
+      txt.textContent = '100% • CONCLUÍDO ✅';
+      setTimeout(()=>{ closeWindow(dl); desencadearCaos(); }, 500);
+    } else {
+      bar.style.width = p + '%';
+      txt.textContent = Math.floor(p) + '% • ' + (p*0.042).toFixed(1) + ' KB de 4,2 MB';
+    }
+  }, 250);
+  intervals.push(it);
+}
+
+function desencadearCaos(){
+  chaos = true;
+  scanlines.style.display = 'block';
+  site.classList.add('glitching');
+  startFlashing();
+  startShakeWaves();
+
+  // jorra popups
+  let burst = 0;
+  const spawner = setInterval(()=>{
+    spawnRandomVirus();
+    burst++;
+    if(burst >= 9){ clearInterval(spawner); }
+  }, 350);
+  intervals.push(spawner);
+
+  // popups extras periódicos enquanto houver caos
+  const trickle = setInterval(()=>{
+    if(chaos && popupCount < 16){ spawnRandomVirus(); }
+  }, 1400);
+  intervals.push(trickle);
+
+  // BSOD breve no meio do caos
+  setTimeout(()=>{ if(chaos) flashBSOD(); }, 4000);
+
+  document.getElementById('unlock-hint').textContent = '💡 Feche os popups no × pra "limpar o vírus"';
+}
+
+function startFlashing(){
+  const it = setInterval(()=>{
+    if(!chaos){ clearInterval(it); return; }
+    flash.style.opacity = (Math.random()>0.7) ? (Math.random()*0.6) : 0;
+    // glitch de cor aleatório no site
+    if(Math.random()>0.85){
+      site.style.filter = `hue-rotate(${Math.random()*360}deg) invert(${Math.random()>0.5?1:0})`;
+      setTimeout(()=> site.style.filter='', 80);
+    }
+  }, 120);
+  intervals.push(it);
+}
+
+function startShakeWaves(){
+  const it = setInterval(()=>{
+    if(!chaos){ clearInterval(it); return; }
+    document.body.classList.add('shaking');
+    setTimeout(()=> document.body.classList.remove('shaking'), 400 + Math.random()*400);
+  }, 1600);
+  intervals.push(it);
+}
+
+function flashBSOD(){
+  const b = document.getElementById('bsod');
+  b.style.display = 'block';
+  b.style.zIndex = ++Z.idx + 100;
+  const close = ()=>{ b.style.display='none'; b.removeEventListener('pointerdown', close); };
+  b.addEventListener('pointerdown', close);
+  setTimeout(()=>{ if(b.style.display==='block') close(); }, 3500);
+}
+
+function stopChaos(){
+  chaos = false;
+  intervals.forEach(clearInterval);
+  intervals = [];
+  scanlines.style.display = 'none';
+  site.classList.remove('glitching');
+  site.style.filter = '';
+  flash.style.opacity = 0;
+  document.body.classList.remove('shaking');
+}
+
+// ---------- POPUP INICIAL (reutilizável) ----------
+function abrirPopupDownload(){
+  makeWindow({
+    icon:'📦', title:'Download de arquivo', danger:false, width:260,
+    left:(W()-260)/2, top: H()*0.28,
+    body:`<div class="win-row">
+            <div class="win-icon">📦</div>
+            <div class="win-text">
+              <b>Deseja baixar este arquivo?</b>
+              Nome: <b style="display:inline">nudes_do_bolsonaro.rar</b><br>
+              Tipo: Arquivo WinRAR (4,2 MB)<br>
+              De: abaixaqui.com (100% seguro)
+            </div>
+          </div>
+          <div class="win-actions">
+            <button class="w-btn" onclick="this.closest('.win').remove();popupCount--;startCaosFromPopup()">Baixar</button>
+            <button class="w-btn" onclick="this.closest('.win').remove();popupCount--">Cancelar</button>
+          </div>`
+  });
+}
+
+window.addEventListener('load', ()=>{
+  setTimeout(abrirPopupDownload, 600);
+});
+
+function startCaosFromPopup(){ iniciarVirus(); }
+
+// trava o zoom/scroll bounce em mobile durante o caos
+document.addEventListener('touchmove', (e)=>{ if(chaos) e.preventDefault(); }, {passive:false});
+window.addEventListener('resize', ()=>{}, {passive:true});
+</script>
+</body>
+</html>
